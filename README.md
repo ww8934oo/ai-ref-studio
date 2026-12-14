@@ -47,7 +47,7 @@ node server/server.js        # 自带的纯静态服务器；端口用环境变�
   推荐模式接口地址默认 https://api.cc888.ai。自定义模式的协议表、默认值与分发在 `assets/app.js` 的
   `CUSTOM_PROTOCOLS` / `customGenerate()`（配置存 localStorage 的 `lk_custom_api`，按协议分开存；模式存 `lk_api_mode`）。
   模型与参数映射在 `assets/app.js` 的 `genParams()`（banana-2 / banana-pro / tt-image-2.5 / tt-image-2 + 自定义填写的模型走通用参数）。
-- 数据：`data/*.js`（脸 1,499 / 姿势 265 / 服装 1,407），缩略图在 `thumbs/`（4,208 张），Shisei 线稿原图在 `shisei-img/`（138 张）；
+- 数据：`data/*.js`（脸 1,499 / 姿势 265 / 服装 1,407），缩略图在 `thumbs/`（4,208 张），Shisei 线稿原图运行时从源站获取（本仓库不打包图片本体，见 NOTICE.md）；
   姿势库「双人互动」55 个姿势及其 275 张缩略图已删除，计数文案已同步。
 - 原作者的 GA/Clarity 埋点 ID 已清空（`config.js` providers 为空）。
 
