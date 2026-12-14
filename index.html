@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人物快拼｜别抽卡了，人物图拼着出</title>
+<meta name="description" content="人物快拼——先挑参考图、再 AI 出图的人物生成工具：1,601 张脸、1,523 套服装、543 个姿势、155 款发型自由组合，另有 2,253 个二次元零件（含 1,226 套与写实服装同款的动漫版服装）。告别文生图抽卡，人物图拼着出。">
+<meta name="keywords" content="AI出图,人物生成,图生图,参考图出图,姿势参考,发型参考,服装参考,AI写真,二次元角色生成,人物素材库">
+<link rel="canonical" href="https://ai1221.com/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#FAFAF8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="人物快拼">
+<meta property="og:title" content="人物快拼｜别抽卡了，人物图拼着出">
+<meta property="og:description" content="先把脸、发型、服装、姿势一张张挑好再生成——出什么样，你说了算。写实人物与二次元角色，两条线都能拼。">
+<meta property="og:url" content="https://ai1221.com/">
+<meta property="og:image" content="https://ai1221.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="人物快拼｜别抽卡了，人物图拼着出">
+<meta name="twitter:description" content="先挑参考图再 AI 出图：1,601 张脸、1,523 套服装、543 个姿势、2,253 个二次元零件，自由组合直接生成。">
+<meta name="twitter:image" content="https://ai1221.com/og-image.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"人物快拼","alternateName":"KUAIPIN STUDIO","url":"https://ai1221.com/","applicationCategory":"DesignApplication","operatingSystem":"Web","inLanguage":"zh-CN","description":"先挑参考图、再 AI 出图的人物生成工具：脸、发型、服装、姿势自由组合，另有二次元角色零件库。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY","description":"免费使用素材库；生成图片按所选模型按量计费（自带爱灵 API 密钥）"},"featureList":"脸库 1601 张、服装库 1523 套、姿势库 543 个（多机位与线稿）、发型库 155 款、二次元零件 2253 个（含写实同款（动漫版） 1226 套）、参考图组合出图、站内直接生成"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"人物快拼是什么？","acceptedAnswer":{"@type":"Answer","text":"人物快拼是一个先选参考图、再 AI 出图的人物图制作工具：脸决定长相，姿势决定动作，服装决定穿搭，发型可以单独指定，把四张参考图拼好再交给 AI 生成，出图效果稳定可控。"}},{"@type":"Question","name":"和直接写提示词文生图有什么区别？","acceptedAnswer":{"@type":"Answer","text":"文生图同一句提示词每次出的脸、衣服、动作都可能不一样，像抽卡；人物快拼先把参考图定下来再生成，同一角色反复出图也能保持长相、穿搭和动作稳定，适合 AI 写真、角色设定、服装展示、短视频与自媒体配图。"}},{"@type":"Question","name":"人物快拼怎么用？","acceptedAnswer":{"@type":"Answer","text":"三步：先在素材库挑脸、发型、服装、姿势（或在二次元组装页拼零件），再到一键生图页确认组合、选模型与画风，最后粘贴自己的爱灵 AI 密钥点生成，下载成品图。"}},{"@type":"Question","name":"人物快拼收费吗？","acceptedAnswer":{"@type":"Answer","text":"浏览素材库、挑图、拼组合免费，本站本身不收费；生成图片按所选模型按量计费，用你自己的爱灵 AI 密钥扣费，价格以爱灵站内实际显示为准。"}},{"@type":"Question","name":"二次元角色怎么拼？","acceptedAnswer":{"@type":"Answer","text":"在二次元组装页拼 2,253 个动漫零件：发型、发色、瞳色、发饰、刘海、服装、姿势共七个槽位，拼好设定即可生成日系动漫风格插画。其中 1,226 套写实同款（动漫版）服装与写实服装库同号对应。"}},{"@type":"Question","name":"我的 API 密钥安全吗？","acceptedAnswer":{"@type":"Answer","text":"密钥只保存在你本机浏览器，不经过本站服务器；生成的图片也不经过本站服务器。不用时可以在接口配置页清除密钥。"}}]}
+</script>
+<script>
+  /* 在本地离线/本地文件运行时，将相对路径的静态资源与数据自动回退代理到线上 CDN */
+  if (location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+    window.__BASE_URL__ = 'https://ai1221.com/';
+  }
+</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/style.css?v=mod8">
+<style>
+/* 核心铁律：彻底关闭全站任何打码与磨砂遮罩，必须直接清爽展示原图 */
+* .adult-veil,
+.adult-veil,
+.adult-veil.sm,
+span.adult-veil,
+.ph.adult-hidden .adult-veil {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+* .ph.adult-hidden,
+.ph.adult-hidden {
+  overflow: visible !important;
+  filter: none !important;
+}
+
+* .ph.adult-hidden img,
+.ph.adult-hidden img,
+.ph img {
+  filter: none !important;
+  -webkit-filter: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+</style>
+<style>
+/* 注入本地现代极简主题 */
+
+
+/* ========================================================
+   MODERN CLEAN THEME OVERRIDE (2026 PRO STUDIO)
+   对标 Linear / Raycast / Figma 的极简专业设计体系
+   ======================================================== */
+
+:root {
+  --bg: #F8FAFC !important;
+  --card: #FFFFFF !important;
+  --ink: #0F172A !important;
+  --dim: #64748B !important;
+  --sub: #94A3B8 !important;
+  --line: #E2E8F0 !important;
+  --line-strong: #CBD5E1 !important;
+  --accent: #4F46E5 !important;
+  --accent-hover: #4338CA !important;
+  --accent-soft: #EEF2FF !important;
+  --accent-glow: rgba(79, 70, 229, 0.15) !important;
+  --radius-xl: 16px !important;
+  --radius-lg: 12px !important;
+  --radius-md: 8px !important;
+  --radius-sm: 6px !important;
+  --shadow-soft: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03) !important;
+  --shadow-float: 0 12px 32px -4px rgba(15, 23, 42, 0.08) !important;
+}
+
+body {
+  background-color: var(--bg) !important;
+  color: var(--ink) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+
+/* 顶部 Topbar 全局收敛与毛玻璃化 */
+.topbar {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;
+  height: 56px !important;
+  padding: 0 24px !important;
+}
+
+.topbar .tb-brand {
+  gap: 10px !important;
+}
+
+.topbar .tb-name {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  letter-spacing: -0.2px !important;
+}
+
+.topbar .tb-sub {
+  font-size: 10px !important;
+  background: #F1F5F9 !important;
+  color: var(--dim) !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  font-weight: 600 !important;
+}
+
+.topbar .tb-btn {
+  border: 1px solid var(--line) !important;
+  background: #FFFFFF !important;
+  border-radius: 8px !important;
+  padding: 5px 12px !important;
+  font-size: 12.5px !important;
+  color: var(--dim) !important;
+  transition: all 0.15s ease !important;
+}
+
+.topbar .tb-btn:hover {
+  border-color: var(--line-strong) !important;
+  color: var(--ink) !important;
+  background: #F8FAFC !important;
+}
+
+.topbar .tb-status {
+  background: #ECFDF5 !important;
+  color: #065F46 !important;
+  border: 1px solid #A7F3D0 !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+}
+
+.topbar .tb-dot {
+  background: #10B981 !important;
+  box-shadow: 0 0 6px #10B981 !important;
+}
+
+/* 导航 Tabs 胶囊化 */
+.ws-tabs {
+  background: #F1F5F9 !important;
+  padding: 4px !important;
+  border-radius: 10px !important;
+  border: none !important;
+  display: inline-flex !important;
+  gap: 4px !important;
+  margin-bottom: 16px !important;
+}
+
+.ws-tabs .ws-tab {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 7px !important;
+  color: var(--dim) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  padding: 6px 16px !important;
+  transition: all 0.15s ease !important;
+}
+
+.ws-tabs .ws-tab:hover {
+  color: var(--ink) !important;
+}
+
+.ws-tabs .ws-tab.on {
+  background: #FFFFFF !important;
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
+}
+
+.ws-tabs .ws-tab b {
+  background: #E2E8F0 !important;
+  color: var(--dim) !important;
+  border-radius: 999px !important;
+  font-size: 10.5px !important;
+  padding: 1px 6px !important;
+}
+
+.ws-tabs .ws-tab.on b {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+
+/* 工具栏 Toolbar 优化 */
+#toolbar .row {
+  background: #FFFFFF !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: 10px 16px !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;
+}
+
+#toolbar select {
+  border: 1px solid var(--line) !important;
+  background: #F8FAFC !important;
+  border-radius: 6px !important;
+  padding: 4px 10px !important;
+  font-size: 12.5px !important;
+  color: var(--ink) !important;
+  outline: none !important;
+}
+
+#toolbar select:focus {
+  border-color: var(--accent) !important;
+}
+
+/* ========================================================
+   核心：生成与拼装工坊（COMBO PAGE）现代极简重构
+   ======================================================== */
+.combo {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr) !important;
+  gap: 24px !important;
+  align-items: start !important;
+}
+
+/* 左侧：实时画幅画布卡片 */
+.combo .combo-pv {
+  position: sticky !important;
+  top: 80px !important;
+}
+
+.combo .pv-card {
+  background: #FFFFFF !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-xl) !important;
+  padding: 22px !important;
+  box-shadow: var(--shadow-soft) !important;
+}
+
+.combo .pv-card .gen-sec-t {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  margin-bottom: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.combo .pv-card .gen-result {
+  aspect-ratio: 3 / 4 !important;
+  background: #FAFAFA !important;
+  border: 1.5px dashed var(--line-strong) !important;
+  border-radius: var(--radius-lg) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.2s ease !important;
+}
+
+.combo .pv-card .gen-result:hover {
+  border-color: var(--accent) !important;
+}
+
+/* 升级未出图空态：多层叠放感 */
+.combo .gen-empty {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 24px !important;
+  text-align: center !important;
+}
+
+.combo .gen-empty .mini-pv {
+  display: flex !important;
+  position: relative !important;
+  height: 120px !important;
+  width: 190px !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin-bottom: 16px !important;
+}
+
+.combo .gen-empty .mini-pv img {
+  width: 72px !important;
+  height: 100px !important;
+  border-radius: 8px !important;
+  border: 2px solid #FFFFFF !important;
+  box-shadow: 0 8px 20px -4px rgba(0,0,0,0.12) !important;
+  position: absolute !important;
+  object-fit: cover !important;
+  transition: transform 0.25s ease !important;
+}
+
+.combo .gen-empty .mini-pv img:nth-child(1) { transform: translateX(-42px) rotate(-6deg) !important; z-index: 1 !important; }
+.combo .gen-empty .mini-pv img:nth-child(3) { transform: translateX(0px) rotate(0deg) !important; z-index: 2 !important; }
+.combo .gen-empty .mini-pv img:nth-child(5) { transform: translateX(42px) rotate(6deg) !important; z-index: 3 !important; }
+.combo .gen-empty .mini-pv .plus { display: none !important; }
+
+.combo .gen-empty:hover .mini-pv img:nth-child(1) { transform: translateX(-56px) rotate(-10deg) !important; }
+.combo .gen-empty:hover .mini-pv img:nth-child(5) { transform: translateX(56px) rotate(10deg) !important; }
+
+/* 右侧控制台：整合卡片收拢 */
+.combo .combo-ctl {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 18px !important;
+}
+
+.combo .rail-card,
+.combo .genpanel {
+  background: #FFFFFF !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-xl) !important;
+  padding: 22px !important;
+  box-shadow: var(--shadow-soft) !important;
+}
+
+.combo .rail-card .rail-t,
+.combo .genpanel .gen-sec-t {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  margin-bottom: 14px !important;
+  letter-spacing: -0.2px !important;
+}
+
+/* 4 槽位精密卡片重构 */
+.combo .combo-slots {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 10px !important;
+}
+
+.combo .combo-slots .slot {
+  border: 1px solid var(--line) !important;
+  background: #FAFAFA !important;
+  border-radius: var(--radius-md) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  transition: all 0.15s ease !important;
+  display: grid !important;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
+.combo .combo-slots .slot-up { grid-row: 4; }
+
+.combo .combo-slots .slot:hover {
+  border-color: var(--accent) !important;
+  transform: none !important;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.08) !important;
+}
+
+.combo .slot-h {
+  padding: 6px 8px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--dim) !important;
+  background: #FFFFFF !important;
+  border-bottom: 1px solid var(--line) !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.combo .slot-h button {
+  background: #F1F5F9 !important;
+  border: none !important;
+  border-radius: 4px !important;
+  padding: 2px 6px !important;
+  font-size: 10.5px !important;
+  color: var(--dim) !important;
+  cursor: pointer !important;
+  transition: all 0.15s !important;
+}
+
+.combo .slot-h button:hover {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+
+.combo .slot .ph {
+  aspect-ratio: 3 / 4 !important;
+  width: 100% !important;
+  height: auto !important;
+  background: #F1F5F9 !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.combo .slot .ph img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.combo .slot .slot-id {
+  display: block;
+  color: #64748b;
+  font-size: 10px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.combo .slot .slot-m {
+  padding: 6px 8px !important;
+  font-size: 11px !important;
+  color: var(--ink) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.combo .slot .slot-m b {
+  font-weight: 600 !important;
+}
+
+.combo .slot-up {
+  margin-top: auto !important;
+  padding: 6px 8px !important;
+  border-top: 1px dashed var(--line) !important;
+  background: #FFFFFF !important;
+  font-size: 10.5px !important;
+}
+
+.combo .slot-up .upbtn {
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  display: inline-block !important;
+}
+
+.combo .slot-up .uphint {
+  display: block !important;
+  color: var(--sub) !important;
+  font-size: 10px !important;
+  margin-top: 2px !important;
+}
+
+/* 模型卡片 Modelcards 紧凑精修 */
+.genpanel .modelcards {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 8px !important;
+  margin-bottom: 16px !important;
+}
+
+.genpanel .mcard {
+  border: 1.5px solid var(--line) !important;
+  background: #FAFAFA !important;
+  border-radius: var(--radius-md) !important;
+  padding: 10px 12px !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+.genpanel .mcard:hover {
+  border-color: var(--line-strong) !important;
+}
+
+.genpanel .mcard.on {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+}
+
+.genpanel .mcard .mc-name {
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+}
+
+.genpanel .mcard.on .mc-name {
+  color: var(--accent) !important;
+}
+
+.genpanel .mcard .mc-price {
+  font-size: 11px !important;
+  color: var(--dim) !important;
+  margin-top: 3px !important;
+}
+
+.genpanel .mcard.on .mc-price {
+  color: #6366F1 !important;
+}
+
+/* 画幅比例选择器 */
+.genpanel .ratiochips {
+  display: flex !important;
+  gap: 8px !important;
+  margin-bottom: 16px !important;
+}
+
+.genpanel .ratiochips .rchip {
+  flex: 1 !important;
+  text-align: center !important;
+  border: 1px solid var(--line) !important;
+  background: #FAFAFA !important;
+  padding: 7px 0 !important;
+  border-radius: var(--radius-sm) !important;
+  font-size: 12px !important;
+  color: var(--dim) !important;
+  cursor: pointer !important;
+  transition: all 0.15s !important;
+}
+
+.genpanel .ratiochips .rchip.on {
+  background: var(--ink) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ink) !important;
+  font-weight: 600 !important;
+}
+
+.genpanel .rchip.on .rt,
+.genpanel .rchip.on .ru {
+  color: #fff !important;
+}
+
+.genpanel .rchip.on .rshape {
+  border-color: #fff !important;
+}
+
+
+/* 核心生成大按钮与吸底状态条 */
+.genpanel #genGo {
+  background: var(--accent) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 12px 24px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3) !important;
+  transition: all 0.15s ease !important;
+  width: 100% !important;
+}
+
+.genpanel #genGo:hover {
+  background: var(--accent-hover) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.4) !important;
+}
+
+/* 提示词折叠面板优雅化 */
+.prompt-fold {
+  background: #FFFFFF !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: 14px 18px !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;
+}
+
+.prompt-fold summary {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--dim) !important;
+  cursor: pointer !important;
+}
+
+/* ========================================================
+   素材库瀑布流（FACE / POSE / COSTUME）现代卡片升级
+   ======================================================== */
+.grid {
+  gap: 16px !important;
+}
+
+.grid .item {
+  background: #FFFFFF !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-md) !important;
+  overflow: hidden !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03) !important;
+  transition: all 0.2s ease !important;
+}
+
+.grid .item:hover {
+  transform: translateY(-3px) !important;
+  border-color: var(--accent) !important;
+  box-shadow: var(--shadow-soft) !important;
+}
+
+.grid .item .thumb img {
+  border-radius: 0 !important;
+}
+
+.grid .item .meta {
+  padding: 10px 12px !important;
+  background: #FFFFFF !important;
+}
+
+.grid .item .meta .title {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+}
+
+/* ========================================================
+   首页 FAQ 手风琴收拢与跑马灯现代高级感实装
+   ======================================================== */
+
+.faq {
+  max-width: 760px !important;
+  width: 100% !important;
+  margin: 16px auto 0 !important;
+  padding: 0 !important;
+}
+
+.faq-accordion {
+  background: #FFFFFF !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-lg) !important;
+  overflow: hidden !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;
+}
+
+.faq-summary {
+  padding: 13px 20px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: var(--dim) !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  user-select: none !important;
+  transition: all 0.15s ease !important;
+}
+
+.faq-summary:hover {
+  color: var(--ink) !important;
+  background: #F8FAFC !important;
+}
+
+.faq-accordion[open] .faq-summary {
+  border-bottom: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+}
+
+.faq-arrow {
+  font-size: 14px !important;
+  transition: transform 0.2s ease !important;
+}
+
+.faq-accordion[open] .faq-arrow {
+  transform: rotate(180deg) !important;
+}
+
+.faq-list {
+  padding: 18px 22px !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 16px !important;
+  text-align: left !important;
+  background: #FAFAFA !important;
+}
+
+.faq-item {
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.faq-item h3 {
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+  margin-bottom: 4px !important;
+}
+
+.faq-item p {
+  font-size: 11.5px !important;
+  color: var(--dim) !important;
+  line-height: 1.5 !important;
+}
+
+/* 跑马灯素材卡片极简现代升级 - 彻底解决偏右并完美水平居中 */
+html, body {
+  overflow-x: hidden !important;
+}
+
+.landing {
+  overflow-x: hidden !important;
+}
+
+.mq {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 24px auto 16px !important;
+  overflow: hidden;
+}
+
+.mq-tile {
+  width: 116px !important;
+  height: 154px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(0,0,0,0.06) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04) !important;
+  background: #FFFFFF !important;
+  padding: 4px !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease !important;
+}
+
+.mq-tile:hover {
+  transform: translateY(-4px) scale(1.03) !important;
+  box-shadow: 0 10px 24px -4px rgba(15, 23, 42, 0.12) !important;
+  border-color: var(--accent) !important;
+}
+
+.mq-tile img {
+  border-radius: 9px !important;
+}
+
+/* 首页 Hero 标题与按钮精炼 */
+.land-go {
+  background: var(--accent) !important;
+  color: #FFFFFF !important;
+  border-radius: 12px !important;
+  padding: 13px 36px !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 16px rgba(79, 70, 229, 0.35) !important;
+  transition: all 0.2s ease !important;
+}
+
+.land-go:hover {
+  background: var(--accent-hover) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.45) !important;
+}
+
+
+/* 彻底解决窗口缩小时预览与控制台颠倒互换的问题：确保永远保持 零件组装 -> 参数出图 -> 预览 逻辑 */
+@media (max-width: 1100px) {
+  .combo {
+    grid-template-columns: 1fr !important;
+  }
+  .combo-ctl {
+    order: 1 !important;
+  }
+  .combo-pv {
+    order: 2 !important;
+    position: static !important;
+  }
+}
+
+/* 彻底解决槽位卡片被压缩挤扁、文字被遮挡的问题 */
+.combo-slots {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 12px !important;
+}
+
+@media (max-width: 1024px) {
+  .combo-slots {
+    grid-template-columns: repeat(2, 1fr) !important; /* 宽度不足时自动转为优雅 2x2 网格，避免单列太窄挤扁 */
+  }
+}
+
+@media (max-width: 540px) {
+  .combo-slots {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.combo .slot {
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.combo .slot .ph {
+  aspect-ratio: 3 / 4 !important;
+  height: auto !important;
+  max-height: none !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.combo .slot .ph img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.combo .slot .slot-m {
+  padding: 8px 10px !important;
+  font-size: 11.5px !important;
+  line-height: 1.4 !important;
+  white-space: normal !important;
+  word-break: break-all !important;
+}
+
+
+/* 彻底清除工坊槽位内的脏色磨砂遮罩与模糊，还原素材高清通透显示 */
+.combo .slot .ph.adult-hidden img,
+.combo .slot-cell .slot-thumb img,
+.combo .mock-layer-card img,
+.combo .gen-empty .mini-pv img {
+  filter: none !important;
+  transform: none !important;
+}
+
+.combo .slot .adult-veil,
+.combo .adult-veil,
+.combo .adult-hidden .adult-veil {
+  display: none !important;
+}
+
+</style>
+<link rel="stylesheet" href="assets/modern-theme.css?v=30">
+<script defer src="config.js"></script>
+<script defer src="assets/analytics.js"></script>
+<script defer src="assets/video.js?v=15"></script>
+<script defer src="assets/app.js?v=a106"></script>
+</head>
+<body>
+<template id="videoStudio">
+  <section class="page-card video-studio">
+    <h2>视频生成</h2>
+    <p>MiniMax H3 · 成片支持 4–15 秒，按秒计费。</p>
+    <div class="video-modes" role="group" aria-label="视频生成方式">
+      <button type="button" data-mode="image" aria-pressed="true">图生成视频</button>
+      <button type="button" data-mode="reference" aria-pressed="false">参考视频生成</button>
+    </div>
+    <fieldset class="motion-choices" hidden><legend>选择参考视频</legend>
+      <div class="motion-clips">
+        <div><video data-clip="white-model-2106783090916167681.mp4" controls playsinline preload="metadata" aria-label="摆臂转身预览"></video><label><input name="motion" type="radio" value="turn" data-seconds="9" data-output-ratio="9:16" checked> 摆臂转身 · 9.12 秒</label></div>
+        <div><video data-clip="white-model-2-2106764442625323008.mp4" controls playsinline preload="metadata" aria-label="白模手臂舞预览"></video><label><input name="motion" type="radio" value="arms" data-seconds="10" data-output-ratio="9:16"> 白模手臂舞 · 9.50 秒</label></div>
+        <div><video data-clip="white-model-2105874110295527424.mp4" controls playsinline preload="metadata" aria-label="白模转身仰拍预览"></video><label><input name="motion" type="radio" value="lowangle" data-seconds="6" data-output-ratio="9:16"> 白模转身仰拍 · 6.13 秒</label></div>
+        <div><video data-clip="white-model-2118342198622134272.mp4" controls playsinline preload="metadata" aria-label="白模同步热舞预览"></video><label><input name="motion" type="radio" value="syncdance" data-seconds="12" data-output-ratio="9:16"> 白模同步热舞 · 12.16 秒</label></div>
+        <div><video data-clip="white-model-2123785132578648064.mp4" controls playsinline preload="metadata" aria-label="梅凝白模舞预览"></video><label><input name="motion" type="radio" value="meining" data-seconds="15" data-output-ratio="9:16"> 梅凝白模舞 · 14.93 秒</label></div>
+      </div>
+    </fieldset>
+    <small data-ref-cost hidden>参考视频时长另按秒计费。请先选择人物参考图，再生成视频。</small>
+    <label><span data-image-label>首帧图片</span> <input type="file" accept="image/*"></label>
+    <img class="video-frame" alt="视频首帧" hidden>
+    <label>背景参考图（可选）<input data-bg-file type="file" accept="image/*"></label>
+    <img data-bg-preview alt="背景参考图" hidden>
+    <button type="button" data-bg-clear hidden>移除背景图</button>
+    <label>动作描述 <textarea rows="3" maxlength="7000" placeholder="例如：人物缓缓转头看向镜头，镜头轻轻推进"></textarea></label>
+    <div class="video-options">
+      <label>成片时长<select data-duration><option value="4">4 秒</option><option value="5" selected>5 秒</option><option value="6">6 秒</option><option value="7">7 秒</option><option value="8">8 秒</option><option value="9">9 秒</option><option value="10">10 秒</option><option value="11">11 秒</option><option value="12">12 秒</option><option value="13">13 秒</option><option value="14">14 秒</option><option value="15">15 秒</option></select></label>
+      <label>分辨率<select data-resolution><option>768P</option><option>1080P</option><option>2K</option><option>4K</option></select></label>
+      <label>画幅<select data-ratio disabled><option value="follow">跟随首帧</option><option>9:16</option><option>16:9</option><option>1:1</option><option>3:4</option><option>4:3</option><option>21:9</option></select></label>
+    </div>
+    <button class="gen-go" type="button" data-submit>生成视频</button>
+    <p role="status" aria-live="polite"></p>
+    <video data-result controls playsinline hidden></video>
+    <button type="button" data-download hidden>下载视频</button>
+    <a target="_blank" rel="noopener" hidden>打开视频</a>
+  </section>
+</template>
+<div class="landing" id="landing">
+  <div class="land-in">
+    <div class="land-brand">
+      <svg class="logo-svg" viewBox="0 0 64 64" role="img" aria-label="人物快拼 Logo"><circle cx="29" cy="15" r="8.5" fill="#AE3357"/><path d="M17 27 h24 a3 3 0 0 1 3 3 v9 a3 3 0 0 1-3 3 H17 a3 3 0 0 1-3-3 v-9 a3 3 0 0 1 3-3 z" fill="#1B1712"/><rect x="14" y="45" width="30" height="10" rx="4" fill="#CFC8BE"/><rect x="48" y="8" width="10" height="10" rx="3" fill="#1B1712" transform="rotate(14 53 13)"/></svg>
+      <div class="brand-tx"><div class="brandname">人物快拼</div><div class="brandsub">KUAIPIN STUDIO</div></div>
+    </div>
+    <h1 class="land-t">别抽卡了。<br>人物图，<em>拼着出。</em></h1>
+    <p class="land-sub">文生图全靠运气，同一句提示词十张九个样。这里先把脸、发型、服装、姿势一张张挑好再生成——出什么样，你说了算。</p>
+    <button class="land-new" data-enter="acostume"><span class="ln-dot"></span>二次元板块：2,253 个零件 · 新增 1,226 套写实同款（动漫版） →</button>
+    <div class="stats land-stats">
+      <div class="stat"><b>1,601</b><span>张脸可选</span></div>
+      <div class="stat"><b>543</b><span>个姿势 · 含素体人偶</span></div>
+      <div class="stat"><b>1,523</b><span>套服装</span></div>
+      <div class="stat"><b>128</b><span>款发型 · 含角色款</span></div>
+      <div class="stat"><b>2,253</b><span>个二次元零件</span></div>
+      <div class="stat"><b>直接</b><span>出图 · 不用写提示词</span></div>
+    </div>
+    <div class="mq" id="marquee" aria-label="素材预览"></div>
+    <div class="land-cta">
+      <button class="land-go" id="enterApp">开始作图 →</button>
+    </div>
+    <section class="faq" id="faq" aria-label="常见问题">
+      <details class="faq-accordion">
+        <summary class="faq-summary">
+          <span>常见使用疑问（收费、安全性、怎么拼）</span>
+          <span class="faq-arrow">▾</span>
+        </summary>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>人物快拼是什么？</h3>
+            <p>一个「先选参考图、再 AI 出图」的人物图制作工具：脸决定长相，姿势决定动作，服装决定穿搭，发型可以单独指定，把四张参考图拼好再交给 AI 生成，出图效果稳定可控。</p>
+          </div>
+          <div class="faq-item">
+            <h3>和直接写提示词文生图有什么区别？</h3>
+            <p>文生图同一句提示词每次出的脸、衣服、动作都可能不一样，像抽卡；人物快拼先把参考图定下来再生成，同一角色反复出图也能保持长相、穿搭和动作稳定，适合 AI 写真、角色设定、服装展示、短视频与自媒体配图。</p>
+          </div>
+          <div class="faq-item">
+            <h3>怎么用？</h3>
+            <p>三步：先在素材库挑脸、发型、服装、姿势（或在二次元组装页拼零件），再到「一键生图」页确认组合、选模型与画风，最后粘贴自己的爱灵 AI 密钥点生成，下载成品图。</p>
+          </div>
+          <div class="faq-item">
+            <h3>收费吗？</h3>
+            <p>浏览素材库、挑图、拼组合免费，本站本身不收费；生成图片按所选模型按量计费，用你自己的爱灵 AI 密钥扣费，价格以爱灵站内实际显示为准。</p>
+          </div>
+          <div class="faq-item">
+            <h3>二次元角色怎么拼？</h3>
+            <p>在「二次元组装」页拼 2,253 个动漫零件：发型、发色、瞳色、发饰、刘海、服装、姿势共七个槽位，拼好设定即可生成日系动漫风格插画。其中 1,226 套「写实同款（动漫版）」服装与写实服装库同号对应。</p>
+          </div>
+          <div class="faq-item">
+            <h3>我的 API 密钥安全吗？</h3>
+            <p>密钥只保存在你本机浏览器，不经过本站服务器；生成的图片也不经过本站服务器。不用时可以在接口配置页清除密钥。</p>
+          </div>
+        </div>
+      </details>
+    </section>
+  </div>
+</div>
+
+<div class="app hidden" id="workbench">
+
+  <header class="topbar">
+    <button class="tb-brand" id="tbBrand" type="button"><svg class="logo-svg" viewBox="0 0 64 64" role="img" aria-label="人物快拼 Logo"><circle cx="29" cy="15" r="8.5" fill="#AE3357"/><path d="M17 27 h24 a3 3 0 0 1 3 3 v9 a3 3 0 0 1-3 3 H17 a3 3 0 0 1-3-3 v-9 a3 3 0 0 1 3-3 z" fill="#1B1712"/><rect x="14" y="45" width="30" height="10" rx="4" fill="#CFC8BE"/><rect x="48" y="8" width="10" height="10" rx="3" fill="#1B1712" transform="rotate(14 53 13)"/></svg><span class="tb-name">人物快拼</span><span class="tb-sub">KUAIPIN STUDIO</span></button>
+    <div class="tb-actions">
+      <button class="tb-btn" type="button" data-tb="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/><path d="M12 6v14"/></svg><span>使用指南</span></button>
+      <button class="tb-btn" type="button" data-tb="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.2"/><circle cx="9" cy="16" r="2.2"/></svg><span>接口配置</span></button>
+      <button class="tb-btn" type="button" data-about-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg><span>关于本站</span></button>
+      <button class="tb-btn" type="button" data-src-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l8.5 4.7L12 12.9 3.5 8.2 12 3.5z"/><path d="M3.5 13.2L12 17.9l8.5-4.7"/></svg><span>素材来源</span></button>
+      <button class="tb-btn" type="button" data-fb-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>反馈建议</span></button>
+      <a class="tb-btn" id="ailingLink" href="https://ailngai.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4L10.5 13.5"/><path d="M20.5 14v5.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5.5"/></svg><span>爱灵AI · 注册 / 充值</span></a>
+      <span class="lang-seg"><button type="button" data-lang="zh">中</button><button type="button" data-lang="en">EN</button></span>
+      <span class="tb-div"></span>
+      <span class="tb-status"><i class="tb-dot"></i>本地模式</span>
+    </div>
+  </header>
+
+  <aside class="side">
+    <div class="brand">
+      <svg class="logo-svg" viewBox="0 0 64 64" role="img" aria-label="人物快拼 Logo"><circle cx="29" cy="15" r="8.5" fill="#AE3357"/><path d="M17 27 h24 a3 3 0 0 1 3 3 v9 a3 3 0 0 1-3 3 H17 a3 3 0 0 1-3-3 v-9 a3 3 0 0 1 3-3 z" fill="#1B1712"/><rect x="14" y="45" width="30" height="10" rx="4" fill="#CFC8BE"/><rect x="48" y="8" width="10" height="10" rx="3" fill="#1B1712" transform="rotate(14 53 13)"/></svg>
+      <div class="brand-tx"><div class="brandname">人物快拼</div><div class="brandsub">KUAIPIN STUDIO</div></div>
+    </div>
+
+    <nav class="nav">
+      <button id="goHome"><span class="nv-tx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>首页</span></button>
+      <button data-line="real"><span class="nv-tx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>写实拼装</span></button>
+      <button data-line="anime"><span class="nv-tx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l1.7 4.6L18.5 10l-4.8 1.4L12 16l-1.7-4.6L5.5 10l4.8-1.4z"/><path d="M18.6 15.5l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></svg>二次元组装</span></button>
+      <button data-lib="box"><span class="nv-tx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v13"/><path d="M19 12.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-7"/><path d="M3.5 8.5h17V12h-17z"/><path d="M12 8.5c-4.5 0-4.7-4.5-2.4-4.5C11.5 4 12 8.5 12 8.5zM12 8.5c4.5 0 4.7-4.5 2.4-4.5C12.5 4 12 8.5 12 8.5z"/></svg>盲盒</span></button>
+      <button data-lib="video"><span class="nv-tx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-3v10l-6-3z"/></svg>视频生成</span></button>
+      <button class="hidden" data-lib="admin"><span class="nv-tx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.8V11c0 4.6-3 7.9-7 9.4C8 18.9 5 15.6 5 11V5.8z"/><path d="M9 11.6l2.2 2.2L15.4 9.6"/></svg>内容管理</span><b>管理</b></button>
+    </nav>
+
+    <div id="apiHome" style="display:none">
+    <div class="sidecard" id="apiCard">
+      <div class="sc-title">生成接口</div>
+      <div class="proto-cards" id="apiProtoCards"></div>
+      <div id="apiPaneAiling">
+        <div class="fld-group-t">连接</div>
+        <label class="fld">爱灵 API 密钥（sk）
+          <span class="keyrow"><input id="skInput" type="password" name="sk" aria-label="爱灵 API 密钥" placeholder="粘贴爱灵 sk 密钥" autocomplete="off"><button type="button" id="skShow" class="showbtn">显示</button></span>
+        </label>
+        <label class="kb-remember"><input type="checkbox" id="skRemember" checked> 记住在本机</label>
+        <p class="sc-note"><span id="skStatus"></span><a href="#" id="tutLink" class="tut-link">没有密钥？看图文教程 →</a></p>
+        <div class="sc-actions"><button type="button" id="skClear" class="btn-text">清除密钥</button><button type="button" id="skVerify" class="btn-main">验证并保存</button></div>
+      </div>
+      <div id="apiPaneCustom" style="display:none">
+        <p class="sc-note" style="color:#B45309;font-weight:600;margin-bottom:8px">⚠ 本站只实测过爱灵接口。下面这些接口（Gemini / OpenAI / 千问 / 豆包）都还没有测试过，能否出图、怎么计费以各平台为准，建议先小额试用。其中「爱灵兼容」与推荐模式是同一套协议。</p>
+        <select id="cuProtocol" style="display:none">
+          <option value="gemini">Google Gemini（原生协议）</option>
+          <option value="gpt">OpenAI 兼容（GPT Image）</option>
+          <option value="qwen">阿里云百炼 · 千问</option>
+          <option value="doubao">字节火山方舟 · 豆包</option>
+          <option value="lk">爱灵兼容（媒体协议）</option>
+        </select>
+        <p id="cuHint" class="cu-hint"></p>
+        <div class="fld-group-t">连接</div>
+        <label class="fld">接口地址
+          <input id="cuBase" type="text" name="cuBase" aria-label="自定义接口地址" placeholder="接口地址" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="fld">API Key
+          <span class="keyrow"><input id="cuKey" type="password" name="cuKey" aria-label="自定义接口 API Key" placeholder="该协议的 API Key" autocomplete="off"><button type="button" id="cuShow" class="showbtn">显示</button></span>
+        </label>
+        <label class="fld">模型
+          <input id="cuModel" type="text" name="cuModel" aria-label="自定义模型代码" placeholder="模型代码" list="cuModelList" autocomplete="off" spellcheck="false">
+        </label>
+        <datalist id="cuModelList"></datalist>
+        <div class="fld-group-t">高级</div>
+        <label class="kb-remember"><input type="checkbox" id="cuProxy"> 经本站代理转发（解决官方接口跨域）</label>
+        <div id="cuExtWrap"></div>
+        <p id="cuStatus" class="sc-note"></p>
+        <div class="sc-actions"><span></span><button type="button" id="cuSave" class="btn-main">保存自定义接口</button></div>
+      </div>
+    </div>
+
+    </div>
+
+    <div class="side-foot">
+      <label class="ext-row">
+        <span class="ext-tx"><b>显示扩展分类</b><small>含睡衣、泳装、性感等分类。此开关只改显示，不改动素材本身。</small></span>
+        <input type="checkbox" id="extToggle"><span class="ext-sw"></span>
+      </label>
+      <p class="side-note"><span class="sn-dot"></span>密钥与生成记录只保存在此浏览器</p>
+    </div>
+  </aside>
+
+  <div class="maincol">
+    <div id="wsTabs" class="ws-tabs"></div>
+    <div class="tools"><div id="toolbar"></div></div>
+
+    <main><div class="grid" id="grid"></div></main>
+    <div id="comboTray" hidden></div>
+
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mbox">
+    <div class="mimg">
+      <img id="mimg" alt="">
+      <button class="nav-arrow l" id="mprev" aria-label="上一张">‹</button>
+      <button class="nav-arrow r" id="mnext" aria-label="下一张">›</button>
+    </div>
+    <aside class="mside">
+      <div class="mhead"><h2 id="mtitle"></h2><button class="close" id="mclose" aria-label="关闭" title="关闭（Esc）">×</button></div>
+      <dl class="kv" id="mfields"></dl>
+      <div id="mextra"></div>
+      <div class="acts">
+        <button id="mUse" class="muse-btn">✓ 就用这张 → 加入一键生图</button>
+        <a id="mdl" href="#" target="_blank" rel="noopener" download>下载原图</a>
+        <button id="mcopy">复制作图指令</button>
+        <button id="mlink">复制链接</button>
+      </div>
+      <div class="keys"><kbd>←</kbd><kbd>→</kbd> 上一张 / 下一张（姿势库里为切换机位）· <kbd>Esc</kbd> 关闭<br>点大图可在新标签打开原图。</div>
+    </aside>
+  </div>
+</div>
+
+<div class="about-modal" id="aboutModal" style="display:none">
+  <div class="about-card">
+    <button class="about-x" id="aboutClose" data-modal-close aria-label="关闭">×</button>
+    <h2>关于人物快拼</h2>
+    <p>人物快拼是一个「先选参考图、再生成」的人物图制作工具，解决文生图每次抽卡都不一样的问题：脸决定人物长相，姿势决定动作，服装决定穿搭，发型可以单独指定，把四张参考图拼好再交给 AI 生成，出图效果稳定可控。素材库包含 1,601 张脸、1,523 套服装、543 个姿势（含多机位参考与素体人偶）和 155 款发型，全部支持按分类与关键词搜索，也可以在组合页随机搭配。</p>
+    <p>本站另有二次元板块：2,253 个动漫角色零件（发型、发色、瞳色、发饰、服装与带线稿的姿势），在「二次元组装」里拼好设定即可生成日系动漫风格插画。其中「写实同款（动漫版）」1,226 套与写实服装库同号对应——同一套穿搭，写实版和动漫版各有一张图。出图使用你自己的爱灵 AI 密钥（本站提供图文配置教程），密钥只保存在本机浏览器，按生成次数计费，适合 AI 写真、角色设定、服装展示、短视频与自媒体配图等场景。</p>
+  </div>
+</div>
+<div class="about-modal" id="srcModal" style="display:none">
+  <div class="about-card">
+    <button class="about-x" data-modal-close aria-label="关闭">×</button>
+    <h2>素材来源</h2>
+    <p>本站部分发型、服装、面部素材为本站自有（AI 生成），其余来自以下公开分享（经整理收录，版权归原作者）：</p>
+    <p>· 霧島澪 / Kirishima Mio（@Mio_2am）：姿势与发型参考图；<br>· あぎ / ギア（@giaaibusi）：脸库（CC0）、姿势与服装数据库，以及服装的动漫版图库——本站「写实同款（动漫版）」即来自其动漫版图库，与写实服装同号对应；<br>· Shisei（wquguru）：CC0 线稿姿势；<br>· たきAI（经 sleepy-zone 的 char-db-cn 中文版收录）：二次元发型 / 服装 / 姿势零件，可商用、可修改，禁止再分发图片本体、禁止用于表现真实人物。</p>
+    <p>使用规则：脸库与线稿为 CC0；姿势 / 服装素材可商用、可修改，但禁止再分发图片本体。本站只保存缩略图，出图时由你的浏览器从源站读取原图（本站自有素材除外）。</p>
+    <p>本站生成的图片由你自己的 AI 接口账号出图，图片与密钥都不经过本站服务器。</p>
+  </div>
+</div>
+<div class="about-modal" id="fbModal" style="display:none">
+  <div class="about-card fb-card">
+    <button class="about-x" data-modal-close aria-label="关闭">×</button>
+    <h2>Bug 反馈与意见建议</h2>
+    <div class="seg2 fb-seg">
+      <button type="button" id="fbTypeBug" class="on">Bug 反馈</button>
+      <button type="button" id="fbTypeSug">意见建议</button>
+    </div>
+    <textarea id="fbContent" rows="5" placeholder="请描述遇到的问题或建议（必填）：在哪个页面、做了什么、期望是什么"></textarea>
+    <input id="fbContact" type="text" placeholder="联系方式（选填）：微信 / 邮箱，方便站长回复你" autocomplete="off">
+    <p class="fb-note">反馈会直接发给站长，不会包含你的密钥和生成记录。</p>
+    <p class="fb-status" id="fbStatus"></p>
+    <div class="fb-acts"><button type="button" class="btn-ghost" data-modal-close>取消</button><button type="button" class="btn-main" id="fbSend">提交反馈</button></div>
+  </div>
+</div>
+<script>
+(function () {
+  function wire(modalId, openerAttr) {
+    var m = document.getElementById(modalId);
+    if (!m) return;
+    document.querySelectorAll("[" + openerAttr + "]").forEach(function (b) {
+      b.addEventListener("click", function (e) { e.preventDefault(); m.style.display = "flex"; });
+    });
+    function hide() { m.style.display = "none"; }
+    m.addEventListener("click", function (e) { if (e.target === m) hide(); });
+    var x = m.querySelector("[data-modal-close]");
+    if (x) x.addEventListener("click", hide);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+  }
+  wire("aboutModal", "data-about-open");
+  wire("srcModal", "data-src-open");
+  /* 反馈弹窗：类型切换 + 提交到 /api/feedback（云端存站长后台，本机镜像存服务器文件） */
+  (function () {
+    var m = document.getElementById("fbModal");
+    if (!m) return;
+    var EN = false;
+    try { EN = localStorage.getItem("lk_lang") === "en"; } catch (e) { }
+    var type = "bug";
+    var bB = document.getElementById("fbTypeBug"), bS = document.getElementById("fbTypeSug");
+    var ta = document.getElementById("fbContent"), ct = document.getElementById("fbContact");
+    var st = document.getElementById("fbStatus"), send = document.getElementById("fbSend");
+    function setType(t) { type = t; bB.classList.toggle("on", t === "bug"); bS.classList.toggle("on", t !== "bug"); }
+    bB.addEventListener("click", function () { setType("bug"); });
+    bS.addEventListener("click", function () { setType("suggestion"); });
+    function show() { m.style.display = "flex"; }
+    function hide() { m.style.display = "none"; }
+    document.querySelectorAll("[data-fb-open]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); show(); }); });
+    m.querySelectorAll("[data-modal-close]").forEach(function (b) { b.addEventListener("click", hide); });
+    m.addEventListener("click", function (e) { if (e.target === m) hide(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+    send.addEventListener("click", function () {
+      var content = (ta.value || "").trim();
+      if (!content) { st.textContent = EN ? "Please write something first." : "请先填写反馈内容。"; st.style.color = "#c22"; ta.focus(); return; }
+      send.disabled = true;
+      st.textContent = EN ? "Sending…" : "正在提交…"; st.style.color = "";
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: type, content: content, contact: (ct.value || "").trim(), page: location.hash || location.pathname, lang: EN ? "en" : "zh" })
+      }).then(function (r) {
+        if (!r.ok) throw new Error("bad");
+        st.textContent = EN ? "Received — thank you!" : "已收到，谢谢你的反馈！"; st.style.color = "#2f7d3a";
+        ta.value = ""; ct.value = "";
+        setTimeout(hide, 900);
+      }).catch(function () {
+        st.textContent = EN ? "Failed to send — please try again later (your text is kept)." : "提交失败，请稍后再试（内容已保留，不会丢）。"; st.style.color = "#c22";
+      }).finally(function () { send.disabled = false; });
+    });
+  })();
+})();
+</script>
+</body>
+</html>

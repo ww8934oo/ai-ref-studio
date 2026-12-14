@@ -1,0 +1,7 @@
+{
+  "name": "ai-ref-studio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "人工智障 · AI 作图台（一站式出图 + 账号同步密钥）",
+  "scripts": { "start": "node server/server.js" }
+}

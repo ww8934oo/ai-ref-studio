@@ -1,0 +1,18 @@
+# secrets & local-only state — never commit
+.admin-token
+.admin-backup/
+backups/
+audit-*/
+originals/
+
+# image bodies are fetched from source sites at runtime (see NOTICE.md)
+*-img/
+*-img-*/
+*-src/
+regen-full/
+mhair-baimo/
+baimo-src/
+
+# os / editor noise
+.DS_Store
+*.log
