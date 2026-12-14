@@ -1,19 +1,34 @@
-# 人物快拼（KUAIPIN STUDIO）｜一站式出图站：选脸/选衣/选姿势 + 可自定义生成接口 + 应用式设计
+# AI Ref Studio （人物快拼）
+
+**Live demo: <https://ai1221.com>** — online since Nov 1, 2026, actively maintained.
+
+An open-source, all-in-one AI character reference studio. Pick a face, an outfit and a pose
+from 6,200+ indexed references (1,601 faces · 1,523 outfits · 543 poses · 155 hairstyles,
+plus anime and male-character libraries), combine them on one page, and generate the finished
+image right there with your own API key (BYOK). Supports multiple image-generation protocols
+(OpenAI-compatible, Gemini native, Alibaba Bailian/Qwen, ByteDance Volcengine/Doubao, and
+custom endpoints). Pure static site — no accounts, no server-side storage; keys live only in
+the user's browser. Code is MIT-licensed; asset sources and licenses are documented in NOTICE.md.
+
+Maintainer: Wang Yuan (@ww8934oo) — site development, asset ingestion pipeline,
+multi-protocol generation adapters, deployment and ongoing maintenance.
+
+---
+
+# 人物快拼（KUAIPIN STUDIO）｜一站式出图站：选脸/选衣/选姿势 + 可自定义生成接口
 
 **在线版：<https://ai1221.com>**（2026-11-01 上线，持续维护）
 
-一个开源的 AI 作图参考与生成工具：内置脸库（1,600+）、服装库（1,500+）、姿势库（540+）、发型库与二次元零件库，
-选好参考图后在同一页面用自带密钥（BYOK）直接生成图片，支持多家生成接口协议（OpenAI 兼容、Gemini 原生、百炼、火山方舟等）。
+一个开源的 AI 作图参考与生成工具：内置脸库（1,601）、服装库（1,523）、姿势库（543）、发型库（155）
+与二次元、男生专区等子库，合计 6,219 条参考素材；选好参考图后在同一页面用自带密钥（BYOK）直接生成图片，
+支持多家生成接口协议（OpenAI 兼容、Gemini 原生、百炼、火山方舟等）。
 纯静态、无账号、无服务器端存储，密钥只存在用户本机浏览器。来源与授权见 [NOTICE.md](NOTICE.md)。
 
-视觉（正式版，用户 2026-10-31 在 A 虹膜紫 / B 黑白极简 / C 奶油粉三套截图中拍板 C）：应用式布局——奶油纸底主区（编辑风大标题、
-数据卡、圆角卡片网格）+ 蜜桃粉左侧栏（品牌/导航/密钥与接口/出图流程），玫瑰粉为强调色，出图面板带粉色渐变顶线与渐变主按钮。
-设计层在 assets/style.css 的「v3 设计系统」段，正式主题覆盖在文件末尾「正式主题：方案C · 奶油粉时尚」段。
-
 素材底库基于开源项目 [sleepy-zone/ai-ref-library-cn](https://github.com/sleepy-zone/ai-ref-library-cn)（原作者素材：脸/姿势/服装三库），
-本站做了三件事：① 换成自有品牌与自有视觉；② 选图后在同一页面直接出图（用户自带爱灵AI密钥，接口地址与模型均可自定义）；
-③ 缩略图升级为 400px 高清版。姿势库已按站方要求去掉「双人互动」系列，现为 265 个姿势（含从 Shisei（CC0）补入的 32 个本站没有的线稿姿势，双人系列未收录）。
-本站没有账号系统（2026-10-31 应站方要求移除登录/注册与云端密钥同步），不收集、不存储任何用户数据。
+本站做了三件事：① 换成自有品牌与自有视觉；② 选图后在同一页面直接出图（用户自带密钥，接口地址与模型均可自定义）；
+③ 缩略图升级为 400px 高清版。姿势库现为 543 个（含从 Shisei（CC0）补入的 32 个线稿姿势，双人系列未收录；
+另有本站自有双人姿势 18 组）。
+本站没有账号系统，不收集、不存储任何用户数据。
 
 ## 部署（纯静态，任选其一）
 
@@ -47,8 +62,8 @@ node server/server.js        # 自带的纯静态服务器；端口用环境变�
   推荐模式接口地址默认 https://api.cc888.ai。自定义模式的协议表、默认值与分发在 `assets/app.js` 的
   `CUSTOM_PROTOCOLS` / `customGenerate()`（配置存 localStorage 的 `lk_custom_api`，按协议分开存；模式存 `lk_api_mode`）。
   模型与参数映射在 `assets/app.js` 的 `genParams()`（banana-2 / banana-pro / tt-image-2.5 / tt-image-2 + 自定义填写的模型走通用参数）。
-- 数据：`data/*.js`（脸 1,499 / 姿势 265 / 服装 1,407），缩略图在 `thumbs/`（4,208 张），Shisei 线稿原图运行时从源站获取（本仓库不打包图片本体，见 NOTICE.md）；
-  姿势库「双人互动」55 个姿势及其 275 张缩略图已删除，计数文案已同步。
+- 数据：`data/*.js`（脸 1,601 / 姿势 543 / 服装 1,523 / 发型 155，另有二次元与男生子库，合计 6,219 条），缩略图在 `thumbs/`（5,098 张），Shisei 线稿原图运行时从源站获取（本仓库不打包图片本体，见 NOTICE.md）；
+  上游姿势库「双人互动」55 个未收录；本站自有双人姿势 18 组已入库。
 - 原作者的 GA/Clarity 埋点 ID 已清空（`config.js` providers 为空）。
 
 ## 授权（与素材原项目一致）
@@ -63,7 +78,7 @@ node server/server.js        # 自带的纯静态服务器；端口用环境变�
 再按 `config.js` 里【本地供图开关】的注释改配置即可，预览/下载/出图会全部改走本地文件；步骤详见 `originals/README.md`。
 注意：本地供图等于自托管原图，姿势/服装库授权禁止再分发图片本体，此开关只作源站失效时的应急恢复用，平时保持关闭（配置留空）。
 
-## 待实测（唯一一步）
+## 维护状态
 
-开发环境没有可用的真实爱灵 sk，未做真实出图验证。部署后填自己的 sk 跑一张：
-报错就把页面上的报错原文发回，按实际返回调整参数即可。
+线上版自 2026-11-01 上线持续维护，生成接口已实测可用（爱灵 AI 接口 2026-11-07 实测通过，
+其余协议按各自官方文档适配）。欢迎通过 GitHub Issues 反馈问题或建议新素材。
